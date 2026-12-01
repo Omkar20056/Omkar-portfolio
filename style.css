@@ -37,3 +37,30 @@ nav a{min-height:44px;display:inline-flex;align-items:center}
   .chip{font-size:.7rem;padding:7px 10px}
   .bottom{font-size:.72rem}
 }
+
+/* Forge-inspired visual refresh: warm editorial canvas, bold typography, vivid yellow accent */
+:root{--bg:#101114;--panel:#191b20;--text:#f6f4ed;--muted:#aaa99f;--line:rgba(255,255,255,.13);--cyan:#f4d44d;--font:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+body{background:var(--bg);color:var(--text)}
+header{background:#101114eF;border-bottom-color:var(--line)}
+.logo b,.eyebrow,.link,.timeline small,.bottom>a:last-child{color:var(--cyan)}
+.hero{padding-top:110px;padding-bottom:120px}
+.glow{background:radial-gradient(circle,#f4d44d22,transparent 68%)}
+.hero h1 em,h2 em{background:linear-gradient(100deg,#fff0a1,var(--cyan));background-clip:text;color:transparent}
+.hero h1 span{-webkit-text-stroke:1px #f4d44d}
+.primary{background:var(--cyan);color:#171710}
+.btn{border-radius:3px;border-color:#ffffff35}
+.profile{background:linear-gradient(145deg,#292b30,#17191e);border-color:#f4d44d55;border-radius:4px}
+.avatar{background:var(--cyan);color:#171710;border-radius:4px}
+.orbit{border-color:#f4d44d30}
+.chip{background:#24252a;border-color:#f4d44d55;border-radius:3px}
+.section.shaded{background:#17191d}
+.facts,.skill{background:#1b1d22;border-radius:4px}
+.skill:hover{border-color:#f4d44d99}
+.tags span{background:#292a2d;color:#f4e8ad;border-radius:3px}
+.contact{background:#17191d}
+.contactbox{border:1px solid #f4d44d55;padding:clamp(28px,5vw,60px);border-radius:4px}
+.timeline{border-left-color:#f4d44d77}
+.timeline article:before{background:var(--cyan);box-shadow:0 0 15px #f4d44d99}
+.resume-panel{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:28px;background:#1b1d22;border:1px solid #f4d44d66;border-radius:4px}
+.resume-panel .lead{max-width:650px;color:#e5e2d8}
+@media(max-width:650px){.resume-panel{align-items:flex-start;flex-direction:column}.contactbox{padding:28px 20px}}
