@@ -1,58 +1,73 @@
 # Omkar Bhekane — Personal Portfolio
 
-Live website: https://omkar20056.github.io/Omkar-portfolio/
+**Live site:** https://omkar20056.github.io/Omkar-portfolio/
 
-A responsive portfolio built with HTML, CSS and vanilla JavaScript. It presents my education, technical interests, projects, achievements and certificates.
+A responsive portfolio website built with HTML, CSS and vanilla JavaScript. It showcases my education, skills, selected projects, learning milestones and certificates.
 
 ## About
 
 - B.Tech Computer Science Engineering student at Dayananda Sagar University, Bengaluru.
-- Diploma in Computer Science Engineering from Government Polytechnic, Joida — 9.29.
+- Diploma in Computer Science Engineering from Government Polytechnic, Joida — score: 9.29.
 - Expected B.Tech graduation: 2029.
-- Exploring software development, backend engineering and AI application development.
+- Learning software development, backend engineering and AI application development.
 - Interested in space technology and ISRO missions.
 
 ## Featured projects
 
 ### Travel Expense AI Agent
 
-An AI-assisted travel expense tracker featuring natural-language expense logging, UPI / bank SMS parsing, Gemini-powered receipt extraction, group settlement calculations, budget analytics, anomaly checks and CSV reports.
+A travel expense tracker with natural-language expense logging, payment-message parsing, receipt extraction, shared-trip settlement calculations, budget insights, anomaly checks and CSV reports.
 
-**Tech:** Python, FastAPI, Google Gemini API, SQLite, SQLAlchemy, JavaScript and Chart.js.
+**Technologies:** Python, FastAPI, Google Gemini API, SQLite, SQLAlchemy, JavaScript and Chart.js.
 
-Repository: https://github.com/Omkar20056/Travel-Expense-AI-Agent
+- [Project repository](https://github.com/Omkar20056/Travel-Expense-AI-Agent)
+- [Live demo](https://travel-expense-ai-agent.onrender.com/)
+
+The project was developed with AI-assisted coding in Google Antigravity IDE. I also edited the code and configured the Gemini API integration.
 
 ### Personal Portfolio Website
 
-This repository contains the portfolio website itself, including the responsive UI and a private owner dashboard for managing additional project and certificate entries.
+This repository contains the portfolio site and private owner dashboard for adding project and certificate entries.
 
-**Tech:** HTML, CSS, JavaScript, GitHub Pages and Supabase.
+**Technologies:** HTML, CSS, JavaScript, GitHub Pages and Supabase.
+
+## Learning and internship context
+
+My Softmusk Info Pvt. Ltd. internship was curriculum-based and learning-focused, with Web Development as the learning area. The certificate carries the official title **“Cyber Security Internship”**; this site does not claim task-based cybersecurity work.
+
+## Accessibility and responsive features
+
+- Skip-to-content link.
+- Keyboard-visible focus outlines.
+- Mobile navigation with an expanded/collapsed state.
+- Reduced-motion preference support.
+- Responsive layout and touch-friendly controls.
+
+These features are implemented in the source; manual testing on physical mobile/tablet devices is still recommended.
 
 ## Run locally
 
 1. Clone this repository.
 2. Open the folder in VS Code.
-3. Start a local static server (for example, VS Code Live Server) and open `index.html`.
+3. Start a local static server (e.g., VS Code Live Server) and open `index.html`.
 
-The Supabase-backed dynamic project and certificate sections require the public Supabase project configuration in `supabase-config.js`. The public client key is designed for browser use with appropriate Row Level Security policies. Never put a Supabase `service_role` key or other server secret in frontend code.
+Dynamic project and certificate sections require the public Supabase configuration in `supabase-config.js`. The public client key is intended for browser use with appropriate Row Level Security policies. **Never expose a Supabase `service_role` key or other server secrets in frontend code.**
 
-## Portfolio admin
+## Portfolio admin dashboard
 
-The private admin interface is available at:
+[Open the owner dashboard](https://omkar20056.github.io/Omkar-portfolio/admin.html)
 
-https://omkar20056.github.io/Omkar-portfolio/admin.html
+Access is restricted through Supabase Auth and database/storage policies. Do not commit credentials, password-reset links or API secrets.
 
-Access is restricted through Supabase Auth and database/storage policies. Do not publish credentials, reset links or API secrets in this repository.
+## Deploy with GitHub Pages
 
-## Publish with GitHub Pages
-
-1. Open the repository's **Settings → Pages**.
-2. Select **Deploy from a branch**.
-3. Choose the `main` branch and `/(root)`.
-4. Save and wait for the Pages deployment to finish.
+1. Open repository **Settings → Pages**.
+2. Choose **Deploy from a branch**.
+3. Select `main` and `/(root)`.
+4. Save and wait for the Pages workflow to finish.
 
 ## Contact
 
-- Email: obhekne@gmail.com
-- GitHub: https://github.com/Omkar20056
-- LinkedIn: https://www.linkedin.com/in/omkarbhekane/
+- Email: [obhekne@gmail.com](mailto:obhekne@gmail.com)
+- [GitHub profile](https://github.com/Omkar20056)
+- [LinkedIn](https://www.linkedin.com/in/omkarbhekane/)
