@@ -69,3 +69,22 @@ header{background:#101114eF;border-bottom-color:var(--line)}
 /* Keep the profile avatar perfectly circular, including any future portrait image. */
 .avatar{width:110px;height:110px;aspect-ratio:1/1;flex:0 0 110px;overflow:hidden;border-radius:50%!important;box-sizing:border-box;}
 .avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;}
+
+
+/* COSMIC HERO — subtle animated planetary system */
+.hero{isolation:isolate}
+.cosmic-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.9}
+.hero-copy,.visual,.scroll{position:relative;z-index:1}
+.starfield{position:absolute;inset:-20%;background-image:radial-gradient(1px 1px at 12% 22%,#d9f5ff 98%,transparent),radial-gradient(1px 1px at 34% 72%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 18%,#9bd9ff 98%,transparent),radial-gradient(1px 1px at 88% 64%,#fff 98%,transparent),radial-gradient(1px 1px at 57% 44%,#b9dfff 98%,transparent),radial-gradient(2px 2px at 21% 88%,#fff 98%,transparent);background-size:380px 310px;opacity:.55;animation:star-drift 90s linear infinite}
+.planet{position:absolute;display:block;border-radius:50%;filter:drop-shadow(0 0 24px #70b9ff35)}
+.planet-large{width:clamp(110px,17vw,210px);height:clamp(110px,17vw,210px);right:5%;top:9%;background:radial-gradient(circle at 32% 28%,#c5e6ff 0 2%,#6499c9 10%,#345b87 34%,#172c50 67%,#091326 100%);box-shadow:inset -25px -18px 35px #020817aa,0 0 55px #4a91d844;animation:planet-float 12s ease-in-out infinite}
+.planet-large:after{content:"";position:absolute;inset:18% -18%;border:1px solid #a5d9ff55;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 14px #74c8ff33}
+.planet-small{width:34px;height:34px;left:8%;top:20%;background:radial-gradient(circle at 30% 25%,#ffe6b0,#d68b55 38%,#6e3b48 78%);box-shadow:0 0 28px #e7a66b55;animation:planet-float 8s ease-in-out infinite reverse}
+.planet-ring{width:62px;height:62px;right:34%;bottom:12%;background:radial-gradient(circle at 32% 28%,#e6d6b2,#9c8b71 48%,#413b45 100%);box-shadow:inset -9px -7px 15px #080d18aa;animation:planet-float 10s ease-in-out infinite 1s}
+.planet-ring:after{content:"";position:absolute;width:105px;height:28px;left:-22px;top:17px;border:5px solid #c8b58b99;border-left-color:#8a7c7199;border-right-color:#e2d2b088;border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 12px #d8c69a33}
+.shooting-star{position:absolute;top:28%;left:-15%;width:115px;height:1px;background:linear-gradient(90deg,transparent,#b8e6ff,transparent);transform:rotate(-23deg);filter:drop-shadow(0 0 5px #a9e1ff);animation:shoot 13s ease-in-out infinite 3s}
+@keyframes planet-float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@keyframes star-drift{to{transform:translate3d(80px,-45px,0)}}
+@keyframes shoot{0%,65%{translate:0 0;opacity:0}68%{opacity:1}82%{translate:125vw -55vh;opacity:0}100%{translate:125vw -55vh;opacity:0}}
+@media(max-width:900px){.planet-large{right:-4%;top:8%;opacity:.6}.planet-small{left:4%;top:10%}.planet-ring{right:8%;bottom:7%}.shooting-star{top:38%}}
+@media(prefers-reduced-motion:reduce){.starfield,.planet,.shooting-star{animation:none!important}.planet{translate:0 0}}
