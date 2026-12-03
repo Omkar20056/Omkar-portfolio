@@ -10,7 +10,13 @@ A responsive portfolio website built with HTML, CSS and vanilla JavaScript. It s
 - Diploma in Computer Science Engineering from Government Polytechnic, Joida — score: 9.29.
 - Expected B.Tech graduation: 2029.
 - Learning software development, backend engineering and AI application development.
-- Interested in space technology and ISRO missions.
+- Interested in space technology, ISRO missions, lunar science and remote sensing.
+- Member of the Space Generation Advisory Council (SGAC).
+
+## Space community and learning
+
+- **IIRS–ISRO one-day workshop:** Completed the online programme *Remote Sensing and In situ Observations of the Moon* on 2 December 2026. The course participation certificate is awaited.
+- **Space Generation Advisory Council (SGAC):** Member of the global network for university students and young space professionals.
 
 ## Featured projects
 
