@@ -89,33 +89,36 @@ const progress=document.getElementById('progress');window.addEventListener('scro
 })();
 
  
-// Desktop pointer exhaust trail — disabled on touch devices and reduced-motion settings.
+// Rocket exhaust cursor trail. Use mousemove for broad desktop-browser compatibility.
 (function initRocketCursor(){
-  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cursor=document.createElement('div');
   cursor.id='rocket-cursor';
   cursor.setAttribute('aria-hidden','true');
   document.body.appendChild(cursor);
   let lastX=0,lastY=0,lastTime=0;
-  document.addEventListener('pointermove',event=>{
+  window.addEventListener('mousemove',event=>{
     const x=event.clientX,y=event.clientY;
-    cursor.style.left=x+'px'; cursor.style.top=y+'px'; cursor.classList.add('active');
+    cursor.style.left=x+'px';
+    cursor.style.top=y+'px';
+    cursor.classList.add('active');
     const now=performance.now();
-    if(now-lastTime>22){
+    if(now-lastTime>18){
       const particle=document.createElement('span');
       particle.className='cursor-particle';
-      particle.style.setProperty('--x',x+'px'); particle.style.setProperty('--y',y+'px');
-      particle.style.setProperty('--size',(4+Math.random()*8)+'px');
-      particle.style.setProperty('--dx',((lastX-x)*.22+(Math.random()-.5)*28)+'px');
-      particle.style.setProperty('--dy',((lastY-y)*.22+8+Math.random()*24)+'px');
-      particle.style.setProperty('--life',(420+Math.random()*360)+'ms');
+      particle.style.setProperty('--x',x+'px');
+      particle.style.setProperty('--y',y+'px');
+      particle.style.setProperty('--size',(5+Math.random()*9)+'px');
+      particle.style.setProperty('--dx',((lastX-x)*.18+(Math.random()-.5)*24)+'px');
+      particle.style.setProperty('--dy',((lastY-y)*.18+8+Math.random()*22)+'px');
+      particle.style.setProperty('--life',(500+Math.random()*300)+'ms');
       document.body.appendChild(particle);
       particle.addEventListener('animationend',()=>particle.remove(),{once:true});
       lastTime=now;
     }
-    lastX=x; lastY=y;
+    lastX=x;
+    lastY=y;
   },{passive:true});
-  document.addEventListener('pointerleave',()=>cursor.classList.remove('active'));
-  document.addEventListener('pointerenter',()=>cursor.classList.add('active'));
+  document.addEventListener('mouseleave',()=>cursor.classList.remove('active'));
+  document.addEventListener('mouseenter',()=>cursor.classList.add('active'));
 })();
