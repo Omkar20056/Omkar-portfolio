@@ -109,5 +109,5 @@ header{background:#101114eF;border-bottom-color:var(--line)}
 #rocket-cursor.active{opacity:1}
 .cursor-particle{position:fixed;z-index:199;pointer-events:none;width:var(--size,7px);height:var(--size,7px);left:var(--x);top:var(--y);border-radius:50%;background:radial-gradient(circle,#fff6c7 0%,#f4d44d 42%,#ff914d 70%,transparent 100%);box-shadow:0 0 10px #f4d44d88;animation:exhaust-fade var(--life,650ms) ease-out forwards}
 @keyframes exhaust-fade{0%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.08)}}
-@media(hover:none),(pointer:coarse){#rocket-cursor,.cursor-particle{display:none!important}}
+@media(hover:none) and (pointer:coarse){#rocket-cursor,.cursor-particle{display:none!important}}
 @media(prefers-reduced-motion:reduce){#rocket-cursor,.cursor-particle{display:none!important}}
