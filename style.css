@@ -88,3 +88,26 @@ header{background:#101114eF;border-bottom-color:var(--line)}
 @keyframes shoot{0%,65%{translate:0 0;opacity:0}68%{opacity:1}82%{translate:125vw -55vh;opacity:0}100%{translate:125vw -55vh;opacity:0}}
 @media(max-width:900px){.planet-large{right:-4%;top:8%;opacity:.6}.planet-small{left:4%;top:10%}.planet-ring{right:8%;bottom:7%}.shooting-star{top:38%}}
 @media(prefers-reduced-motion:reduce){.starfield,.planet,.shooting-star{animation:none!important}.planet{translate:0 0}}
+
+/* SPACE EXPLORATION LAYER — Earth, Mars, Moon and a stylized launch vehicle */
+.planet-moon{width:clamp(42px,6vw,72px);height:clamp(42px,6vw,72px);left:42%;top:13%;opacity:.78;background:radial-gradient(circle at 30% 25%,#f5f0df,#aaa99f 48%,#555867 100%);box-shadow:inset -12px -9px 18px #050914aa,0 0 24px #d9e1ee22;animation:moon-drift 15s ease-in-out infinite}
+.planet-moon:before,.planet-moon:after{content:"";position:absolute;border-radius:50%;background:#5f6370;opacity:.45}
+.planet-moon:before{width:9px;height:7px;left:18px;top:20px;box-shadow:17px 12px 0 -2px #5f6370,-7px 19px 0 -3px #5f6370}
+.planet-moon:after{width:5px;height:5px;left:39px;top:12px;box-shadow:-22px 28px 0 1px #5f6370}
+.launch-rocket{position:absolute;left:17%;bottom:-16%;width:46px;height:105px;z-index:1;display:grid;place-items:start center;transform:rotate(-12deg);animation:rocket-ascent 19s cubic-bezier(.45,.05,.55,.95) infinite;filter:drop-shadow(0 0 14px #f4d44d55)}
+.rocket-body{font-size:2.5rem;line-height:1;transform:rotate(-42deg);display:block}
+.rocket-flame{position:absolute;top:47px;left:16px;width:14px;height:38px;border-radius:50% 50% 65% 65%;background:linear-gradient(180deg,#fff6b0 0%,#f4d44d 38%,#ff8b45 72%,transparent);filter:blur(2px);animation:flame-flicker .16s ease-in-out infinite alternate}
+@keyframes rocket-ascent{0%,8%{translate:0 0;opacity:0}12%{opacity:1}48%{translate:28vw -125vh;opacity:1}53%,100%{translate:28vw -125vh;opacity:0}}
+@keyframes flame-flicker{from{scale:.8 1;opacity:.8}to{scale:1.15 1.25;opacity:1}}
+@keyframes moon-drift{0%,100%{translate:0 0}50%{translate:14px -18px}}
+@media(max-width:900px){.planet-moon{left:70%;top:22%;opacity:.55}.launch-rocket{left:4%;animation-duration:23s}}
+@media(max-width:650px){.planet-moon{left:62%;top:18%;width:42px;height:42px}.launch-rocket{left:0;scale:.8;opacity:.7}}
+@media(prefers-reduced-motion:reduce){.launch-rocket,.planet-moon{animation:none!important}.launch-rocket{opacity:.55;bottom:10%}}
+
+/* Pointer exhaust: golden/cyan plasma trail follows the pointer on desktop */
+#rocket-cursor{position:fixed;left:0;top:0;width:18px;height:18px;z-index:200;pointer-events:none;opacity:0;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff9c9 0 12%,#f4d44d 28%,#ff9a48 52%,#71e0df66 72%,transparent 75%);filter:drop-shadow(0 0 7px #f4d44d);mix-blend-mode:screen;transition:opacity .2s}
+#rocket-cursor.active{opacity:1}
+.cursor-particle{position:fixed;z-index:199;pointer-events:none;width:var(--size,7px);height:var(--size,7px);left:var(--x);top:var(--y);border-radius:50%;background:radial-gradient(circle,#fff6c7 0%,#f4d44d 42%,#ff914d 70%,transparent 100%);box-shadow:0 0 10px #f4d44d88;animation:exhaust-fade var(--life,650ms) ease-out forwards}
+@keyframes exhaust-fade{0%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.08)}}
+@media(hover:none),(pointer:coarse){#rocket-cursor,.cursor-particle{display:none!important}}
+@media(prefers-reduced-motion:reduce){#rocket-cursor,.cursor-particle{display:none!important}}
