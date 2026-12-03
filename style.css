@@ -64,3 +64,8 @@ header{background:#101114eF;border-bottom-color:var(--line)}
 .resume-panel{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:28px;background:#1b1d22;border:1px solid #f4d44d66;border-radius:4px}
 .resume-panel .lead{max-width:650px;color:#e5e2d8}
 @media(max-width:650px){.resume-panel{align-items:flex-start;flex-direction:column}.contactbox{padding:28px 20px}}
+
+
+/* Keep the profile avatar perfectly circular, including any future portrait image. */
+.avatar{width:110px;height:110px;aspect-ratio:1/1;flex:0 0 110px;overflow:hidden;border-radius:50%!important;box-sizing:border-box;}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;}
