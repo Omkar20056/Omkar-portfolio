@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omkar20056.github.io/Omkar-portfolio/sitemap.xml
