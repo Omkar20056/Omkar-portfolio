@@ -268,3 +268,84 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-of
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rocket-cursor,.cursor-particle{display:none!important}
 }
+
+
+/* Rocket launch refinement: ignition, gentle vibration, curved ascent and layered exhaust. */
+.launch-rocket{
+  width:46px;
+  height:112px;
+  transform-origin:50% 50%;
+  animation:rocket-flight 20s cubic-bezier(.45,.05,.55,.95) infinite;
+  filter:drop-shadow(0 8px 18px #f18a4b55);
+  will-change:transform,opacity;
+}
+.rocket-body{
+  z-index:2;
+  transform-origin:50% 55%;
+  animation:rocket-vibration .11s linear infinite alternate;
+}
+.rocket-flame{
+  z-index:1;
+  top:87px;
+  left:5px;
+  width:14px;
+  height:34px;
+  border-radius:50% 50% 65% 65%;
+  transform-origin:50% 0;
+  background:linear-gradient(180deg,#fff9d2 0%,#ffd36b 22%,#ff963f 62%,#e94c2d 88%,transparent);
+  filter:blur(1.5px) drop-shadow(0 0 9px #ff9b43aa);
+  animation:rocket-flame-pulse .12s ease-in-out infinite alternate;
+}
+.launch-rocket::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:103px;
+  left:11px;
+  width:24px;
+  height:74px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#ffd36b88 0%,#ff8b4566 38%,#e94c2d22 76%,transparent);
+  filter:blur(8px);
+  transform-origin:50% 0;
+  animation:rocket-plume  .18s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes rocket-flight{
+  0%,7%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}
+  9%{transform:translate3d(0,0,0) rotate(-12deg);opacity:1}
+  13%{transform:translate3d(0,-2vh,0) rotate(-10deg);opacity:1}
+  28%{transform:translate3d(5vw,-27vh,0) rotate(-7deg);opacity:1}
+  43%{transform:translate3d(13vw,-66vh,0) rotate(-3deg);opacity:1}
+  50%{transform:translate3d(19vw,-112vh,0) rotate(1deg);opacity:0}
+  100%{transform:translate3d(19vw,-112vh,0) rotate(1deg);opacity:0}
+}
+@keyframes rocket-vibration{
+  from{transform:translateX(-.45px) rotate(-.4deg)}
+  to{transform:translateX(.45px) rotate(.4deg)}
+}
+@keyframes rocket-flame-pulse{
+  from{transform:scale(.82,.82);opacity:.82}
+  to{transform:scale(1.18,1.22);opacity:1}
+}
+@keyframes rocket-plume{
+  from{transform:scaleX(.72) scaleY(.82);opacity:.55}
+  to{transform:scaleX(1.12) scaleY(1.12);opacity:.9}
+}
+@media(max-width:900px){
+  .launch-rocket{animation-duration:22s}
+  @keyframes rocket-flight{
+    0%,7%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}
+    9%{transform:translate3d(0,0,0) rotate(-12deg);opacity:1}
+    13%{transform:translate3d(0,-2vh,0) rotate(-10deg);opacity:1}
+    28%{transform:translate3d(3vw,-23vh,0) rotate(-7deg);opacity:1}
+    43%{transform:translate3d(8vw,-57vh,0) rotate(-3deg);opacity:1}
+    50%{transform:translate3d(12vw,-96vh,0) rotate(1deg);opacity:0}
+    100%{transform:translate3d(12vw,-96vh,0) rotate(1deg);opacity:0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-rocket,.rocket-body,.rocket-flame,.launch-rocket::after{animation:none!important;will-change:auto}
+  .launch-rocket{opacity:.55;transform:rotate(-12deg)}
+  .rocket-flame,.launch-rocket::after{display:none}
+}
