@@ -5,14 +5,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classLi
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const progress=document.getElementById('progress');window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%'},{passive:true});
 
-// Accessible space-experience controls: active section, motion toggle and back-to-top.
-const motionToggle=document.getElementById('motion-toggle');
-motionToggle?.addEventListener('click',()=>{
-  const paused=document.body.classList.toggle('motion-paused');
-  motionToggle.setAttribute('aria-pressed',String(paused));
-  motionToggle.setAttribute('aria-label',paused?'Resume decorative motion':'Pause decorative motion');
-  motionToggle.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';
-});
+// Accessible space-experience controls: active section and back-to-top.
 const topButton=document.getElementById('back-to-top');
 const updateTopButton=()=>topButton?.classList.toggle('visible',window.scrollY>520);
 window.addEventListener('scroll',updateTopButton,{passive:true});
