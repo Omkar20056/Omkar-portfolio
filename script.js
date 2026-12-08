@@ -149,37 +149,3 @@ document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.o
   document.addEventListener('mouseleave',()=>cursor.classList.remove('active'));
   document.addEventListener('mouseenter',()=>cursor.classList.add('active'));
 })();
-
-
-// Interactive Indian launch-vehicle and mission reference selector.
-// All content is educational reference text; this interface has no live ISRO data feed.
-(function initIndianMissionExplorer(){
-  const vehicles={
-    lvm3:{name:'LVM3',description:"India's heavy-lift launch vehicle, used for missions including Chandrayaan-3.",kind:'Heavy lift'},
-    pslv:{name:'PSLV',description:"The Polar Satellite Launch Vehicle is ISRO's versatile workhorse for launching satellites into a range of Earth orbits.",kind:'Multi-purpose launcher'},
-    gslv:{name:'GSLV Mk II',description:"The Geosynchronous Satellite Launch Vehicle Mk II is designed to place communication satellites into geosynchronous transfer orbit.",kind:'Geosynchronous launcher'}
-  };
-  const missions={
-    chandrayaan3:{name:'Chandrayaan-3',description:"India's lunar exploration mission demonstrated a successful soft landing near the Moon's south polar region and rover surface operations."},
-    aditya1:{name:'Aditya-L1',description:"India's first space-based solar observatory, placed in a halo orbit around the Sun–Earth L1 point to study the Sun."},
-    mom:{name:'Mars Orbiter Mission',description:"India's first interplanetary mission, also known as Mangalyaan, demonstrated the country's capability to reach and study Mars."},
-    nisar:{name:'NISAR',description:"The NASA–ISRO Synthetic Aperture Radar mission is a joint Earth-observation mission designed to study changes in land and ice surfaces."}
-  };
-  const setPressed=(selector,active)=>document.querySelectorAll(selector).forEach(button=>{
-    const selected=button.dataset.vehicle===active||button.dataset.mission===active;
-    button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
-  });
-  document.querySelectorAll('[data-vehicle]').forEach(button=>button.addEventListener('click',()=>{
-    const item=vehicles[button.dataset.vehicle];if(!item)return;
-    document.getElementById('vehicle-name').textContent=item.name;
-    document.getElementById('vehicle-description').textContent=item.description;
-    document.getElementById('vehicle-class').textContent=item.kind;
-    setPressed('[data-vehicle]',button.dataset.vehicle);
-  }));
-  document.querySelectorAll('[data-mission]').forEach(button=>button.addEventListener('click',()=>{
-    const item=missions[button.dataset.mission];if(!item)return;
-    document.getElementById('mission-name').textContent=item.name;
-    document.getElementById('mission-description').textContent=item.description;
-    setPressed('[data-mission]',button.dataset.mission);
-  }));
-})();

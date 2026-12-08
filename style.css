@@ -184,22 +184,42 @@ nav .navbtn:after{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skill,.btn,.back-to-top{transition:none}.back-to-top{transform:none}}
 
 
-/* ISRO-inspired mission console — original CSS schematic, not official ISRO artwork */
-.mission-control-section{padding:100px 10vw;background:linear-gradient(180deg,#080f1e,#0b1526 55%,#080f1e);border-top:1px solid #a8c9ff12;border-bottom:1px solid #a8c9ff12;position:relative;overflow:hidden}
-.mission-control-section:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#83e8e40b 1px,transparent 1px),linear-gradient(90deg,#83e8e40b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
-.mission-heading,.mission-console{position:relative;z-index:1}.mission-heading h2{font:700 clamp(2.2rem,4vw,3.5rem)/1.1 var(--display);letter-spacing:-2px;margin:8px 0 12px}.mission-intro{max-width:720px;color:var(--muted);margin-bottom:34px}
-.mission-console{max-width:1100px;margin:auto;border:1px solid #83e8e43b;border-radius:22px;background:linear-gradient(145deg,#101e33f5,#091323f5);box-shadow:0 28px 85px #0007;overflow:hidden}
-.console-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line);font:600 .68rem var(--display);letter-spacing:1.3px;color:#c7d8ed}.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#83e8a9;box-shadow:0 0 12px #83e8a9;margin-right:9px}.console-tag{border:1px solid #f4d58a55;border-radius:999px;padding:6px 10px;color:var(--gold);font-size:.58rem}
-.console-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;padding:32px}.console-visual{min-height:310px;position:relative;display:grid;place-items:center;border:1px solid #83e8e41c;border-radius:16px;background:radial-gradient(circle at 50% 42%,#16385a77,transparent 62%),#07101e;overflow:hidden}
-.radar-grid{position:absolute;width:230px;height:230px;border:1px solid #83e8e444;border-radius:50%;display:grid;place-items:center;background:repeating-linear-gradient(0deg,transparent 0 37px,#83e8e414 38px 39px),repeating-linear-gradient(90deg,transparent 0 37px,#83e8e414 38px 39px)}
-.radar-ring{position:absolute;border:1px solid #83e8e433;border-radius:50%}.r1{inset:18%}.r2{inset:34%}.r3{inset:49%}.radar-center{font:700 .72rem var(--display);letter-spacing:2px;color:var(--gold);border:1px solid #f4d58a66;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;background:#14243b}
-.radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,#83e8e433 94%,transparent);animation:radar-spin 8s linear infinite}
-.radar-point{position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold)}.p1{top:24%;left:62%}.p2{top:62%;left:29%}.p3{top:72%;left:70%}
-.ground-station{position:absolute;bottom:15px;right:15px;width:126px;height:72px;opacity:.8}.dish{position:absolute;left:42px;top:0;width:43px;height:24px;border:3px solid #a8c9ff;border-bottom:0;border-radius:50% 50% 0 0;transform:rotate(-25deg)}.dish-arm{position:absolute;left:62px;top:20px;width:3px;height:26px;background:#a8c9ff;transform:rotate(-25deg)}.station-base{position:absolute;left:40px;top:42px;width:50px;height:9px;background:#45617e;border-radius:3px}.ground-station small{position:absolute;bottom:0;right:0;font-size:.45rem;letter-spacing:1px;color:var(--muted)}
-.console-kicker{font-size:.65rem;letter-spacing:1.6px;color:var(--gold);font-weight:700;margin:0 0 9px}.console-info h3,.mission-brief h3{font:700 clamp(1.7rem,3vw,2.35rem) var(--display);margin:0 0 8px}.console-info>p:not(.console-kicker),.mission-brief>div>p:not(.console-kicker){color:var(--muted);font-size:.91rem;max-width:520px;min-height:52px}
-.vehicle-select,.mission-select{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.vehicle-choice,.mission-choice{font:600 .75rem var(--font);color:#c7d8ed;background:#14233a;border:1px solid #9bbbe52a;border-radius:999px;padding:9px 13px;cursor:pointer;transition:.2s}.vehicle-choice:hover,.mission-choice:hover,.vehicle-choice.selected,.mission-choice.selected{color:#07111d;background:linear-gradient(110deg,var(--gold),var(--cyan));border-color:transparent}
-.console-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px}.console-facts div{display:flex;flex-direction:column;gap:4px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0a1424}.console-facts small{font-size:.62rem;color:var(--muted)}.console-facts b{font-size:.75rem}
-.console-divider{height:1px;background:var(--line);margin:0 32px}.mission-brief{padding:28px 32px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center}.mission-emblem{height:190px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #83e8e422;border-radius:14px;background:radial-gradient(circle,#20395b77,transparent 65%),#0a1424}.moon-disc{width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f5f0df,#aaa99f 50%,#555867);box-shadow:inset -14px -10px 20px #050914aa,0 0 40px #d9e1ee22}.orbit-line{position:absolute;width:160px;height:65px;border:1px solid #83e8e477;border-radius:50%;transform:rotate(-25deg)}.mini-spacecraft{position:absolute;top:49px;right:calc(50% - 92px);color:var(--gold);font-size:1.3rem;text-shadow:0 0 14px var(--gold)}.mission-emblem small{position:absolute;bottom:12px;color:var(--muted);font-size:.53rem;letter-spacing:1.5px}.console-disclaimer{margin:0;padding:14px 22px;border-top:1px solid var(--line);font-size:.68rem;color:#9aabc2;background:#080f1b}
-@keyframes radar-spin{to{transform:rotate(360deg)}}
-@media(max-width:760px){.mission-control-section{padding:78px 6vw}.console-grid{grid-template-columns:1fr;padding:20px;gap:22px}.console-visual{min-height:270px}.mission-brief{grid-template-columns:1fr;padding:22px 20px}.mission-emblem{height:155px}.console-divider{margin:0 20px}.console-top{align-items:flex-start;flex-direction:column}.console-facts{grid-template-columns:1fr 1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.radar-sweep{animation:none}}
+
+
+/* India-inspired space aesthetic across the existing portfolio (original CSS artwork). */
+:root{--saffron:#ffad5a;--india-green:#69c99a;--isro-blue:#7eb8f5}
+header{background:rgba(5,13,27,.92);border-bottom-color:#7eb8f526}
+.logo b{color:var(--saffron)}
+nav a.active{color:var(--saffron);position:relative}
+nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:linear-gradient(90deg,var(--saffron),#f4f2e9,var(--india-green));border-radius:3px}
+.hero{background:radial-gradient(ellipse at 82% 58%,#174a6d36,transparent 38%),linear-gradient(135deg,#080f1e,#0a1729 58%,#091321)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent 8%,var(--saffron) 35%,#f4f2e9 50%,var(--india-green) 65%,transparent 92%);opacity:.65}
+.hero .eyebrow{color:var(--saffron)}
+.hero h1 em,h2 em{background-image:linear-gradient(100deg,var(--saffron),#f4f2e9 48%,var(--india-green));background-clip:text;color:transparent}
+.cosmic-scene .planet-large{background:radial-gradient(circle at 32% 28%,#d8edff,#5b8db4 48%,#172c50 76%);box-shadow:0 0 65px #6ba8d533}
+.cosmic-scene .planet-small{background:radial-gradient(circle at 30% 25%,#ffdbad,#c77c4b 60%,#5a2d25)}
+.cosmic-scene .planet-ring{border-color:#e9b77c88}
+.launch-rocket{z-index:2;filter:drop-shadow(0 10px 24px #f18a4b55)}
+.rocket-body{position:relative;display:block;width:24px;height:94px;border-radius:48% 48% 18% 18%;background:linear-gradient(90deg,#d9e2e9 0 18%,#f7f7f2 19% 77%,#aebdca 78%);box-shadow:inset -4px 0 7px #17283c55}
+.rocket-nose{position:absolute;left:0;top:-17px;width:24px;height:25px;border-radius:90% 90% 10% 10%;background:linear-gradient(90deg,#d9e2e9,#fff 70%,#aebdca)}
+.rocket-core{position:absolute;left:7px;top:31px;width:10px;height:22px;background:#e98b42;border-radius:2px}
+.rocket-band{position:absolute;left:0;top:59px;width:24px;height:8px;background:linear-gradient(90deg,#e78c43 0 33%,#f5f4ed 34% 66%,#4b9b72 67%)}
+.rocket-fin{position:absolute;bottom:3px;width:11px;height:29px;background:#dce5eb;border-bottom:5px solid #df884b}
+.rocket-fin.left{left:-8px;clip-path:polygon(100% 0,100% 100%,0 100%,35% 35%)}
+.rocket-fin.right{right:-8px;clip-path:polygon(0 0,100% 35%,100% 100%,0 100%)}
+.rocket-flame{background:linear-gradient(180deg,#fff4b2,#ff9b43 40%,#e94c2d 78%,transparent);filter:blur(1px)}
+.section{position:relative}
+.section.shaded{background:linear-gradient(180deg,#0b1525,#0a1322)}
+.section:before{content:"";position:absolute;top:0;left:10vw;right:10vw;height:1px;background:linear-gradient(90deg,transparent,#7eb8f544,#ffad5a44,#69c99a44,transparent);pointer-events:none}
+.section>.eyebrow{color:var(--saffron)}
+.skill,.facts,.resume-panel{background:linear-gradient(145deg,#111f34f2,#0a1628f2);border-color:#7eb8f526}
+.skill:hover{border-color:#ffad5a66}
+.skill:before{background:linear-gradient(180deg,transparent,var(--saffron),#f5f3ed,var(--india-green),transparent)}
+.tags span{border-color:#7eb8f52a;background:#14243a}
+.timeline{border-left-color:#ffad5a66}
+.timeline article:before{background:var(--saffron);box-shadow:0 0 15px #ffad5a88}
+.btn.primary{background:linear-gradient(105deg,var(--saffron),#f2eee3 52%,var(--india-green));color:#101827}
+.contact{background:radial-gradient(ellipse at 50% 0%,#173c5a66,transparent 62%),#080f1e}
+.contactbox{border-color:#7eb8f533}
+@media(max-width:650px){nav a.active:after{bottom:3px;right:auto;width:34px}.rocket-body{transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){.rocket-body,.rocket-flame{animation:none}}
