@@ -77,3 +77,8 @@ Access is restricted through Supabase Auth and database/storage policies. Do not
 - Email: [obhekne@gmail.com](mailto:obhekne@gmail.com)
 - [GitHub profile](https://github.com/Omkar20056)
 - [LinkedIn](https://www.linkedin.com/in/omkarbhekane/)
+
+
+## Portfolio experience
+
+The existing portfolio uses an original CSS rocket illustration and an India-inspired colour palette. The About section includes space-mission and launch-vehicle interests as personal inspirations only; it does not imply an affiliation with ISRO. Project and certificate cards have clearer action links, and uploaded project image assets can appear as lazy-loaded previews when they are supported image files.
