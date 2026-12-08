@@ -456,3 +456,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-of
 @media(prefers-reduced-motion:reduce){
   .rocket-body{animation:none!important}
 }
+
+
+/* User-requested removal: no rocket artwork or rocket cursor effects. */
+.launch-rocket,#rocket-cursor,.cursor-particle{display:none!important;}
