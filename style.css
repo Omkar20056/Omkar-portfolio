@@ -258,3 +258,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 
 .dynamic-project-image{display:block;width:100%;max-height:210px;object-fit:cover;border:1px solid #7eb8f533;border-radius:12px;margin:10px 0 16px;background:#091321}
+
+
+/* Quality update: education layout, keyboard focus and complete reduced-motion support. */
+.education-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.education-grid .skill{margin:0}
+.dynamic-load-error{margin:18px 0;padding:14px 16px;border:1px solid #ffad5a66;border-radius:10px;background:#171d29;color:var(--muted);font-size:.88rem}
+a:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-offset:4px;border-radius:5px}
+@media(max-width:650px){.education-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rocket-cursor,.cursor-particle{display:none!important}
+}
