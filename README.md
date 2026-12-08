@@ -9,6 +9,7 @@ A responsive portfolio website built with HTML, CSS and vanilla JavaScript. It s
 - B.Tech Computer Science Engineering student at Dayananda Sagar University, Bengaluru.
 - Diploma in Computer Science Engineering from Government Polytechnic, Joida — score: 9.29.
 - Expected B.Tech graduation: 2029.
+- B.Tech CSE (2026–2029) at Dayananda Sagar University, Bengaluru; Diploma CSE (2023–2026) from Government Polytechnic, Joida (9.29).
 - Learning software development, backend engineering and AI application development.
 - Interested in space technology, ISRO missions, lunar science and remote sensing.
 - Member of the Space Generation Advisory Council (SGAC).
@@ -40,6 +41,10 @@ This repository contains the portfolio site and private owner dashboard for addi
 ## Learning and internship context
 
 My Softmusk Info Pvt. Ltd. internship was curriculum-based and learning-focused, with Web Development as the learning area. The certificate carries the official title **“Cyber Security Internship”**; this site does not claim task-based cybersecurity work.
+
+## Search and sharing
+
+The site includes a canonical URL, search description, Open Graph and Twitter summary metadata, and a lightweight custom SVG favicon. A dedicated social preview image can be added later using an authentic portfolio screenshot or approved artwork.
 
 ## Accessibility and responsive features
 

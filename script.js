@@ -2,7 +2,10 @@ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu')}));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');menu.focus()}});
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const observer=('IntersectionObserver' in window)
+  ? new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12})
+  : {observe:el=>el.classList.add('visible'),unobserve:()=>{}};
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const progress=document.getElementById('progress');window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%'},{passive:true});
 
 // Accessible space-experience controls: active section and back-to-top.
@@ -11,17 +14,22 @@ const updateTopButton=()=>topButton?.classList.toggle('visible',window.scrollY>5
 window.addEventListener('scroll',updateTopButton,{passive:true});
 updateTopButton();
 const sectionLinks=[...nav.querySelectorAll('a[href^="#"]')];
-const sectionObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(!entry.isIntersecting)return;
-    sectionLinks.forEach(link=>{
-      const active=link.getAttribute('href')==='#'+entry.target.id;
-      link.classList.toggle('active',active);
-      if(active)link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
+const setActiveSection=sectionId=>{
+  sectionLinks.forEach(link=>{
+    const active=link.getAttribute('href')==='#'+sectionId;
+    link.classList.toggle('active',active);
+    if(active)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
   });
-},{rootMargin:'-28% 0px -62% 0px',threshold:0});
+};
+const sectionObserver=('IntersectionObserver' in window)
+  ? new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting)setActiveSection(entry.target.id);});
+    },{rootMargin:'-28% 0px -62% 0px',threshold:0})
+  : {observe:section=>{window.addEventListener('scroll',()=>{
+      const current=[...document.querySelectorAll('main section[id]')].filter(s=>s.getBoundingClientRect().top<innerHeight*.45).pop();
+      if(current)setActiveSection(current.id);
+    },{passive:true});}};
 document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.observe(section));
 
 
@@ -118,6 +126,11 @@ document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.o
     });
   } catch (error) {
     console.error('Could not load additional portfolio entries:', error.message);
+    const notice = make('p', 'dynamic-load-error',
+      'Additional portfolio entries are temporarily unavailable. The featured projects and certificates remain available above.');
+    notice.setAttribute('role', 'status');
+    notice.setAttribute('aria-live', 'polite');
+    projectHost.parentElement.insertBefore(notice, projectHost);
   }
 })();
 
