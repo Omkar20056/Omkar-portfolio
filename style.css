@@ -217,3 +217,44 @@ nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-8px;heigh
 .contactbox{border-color:#7eb8f533}
 @media(max-width:650px){nav a.active:after{bottom:3px;right:auto;width:34px}.rocket-body{transform:scale(.82)}}
 @media(prefers-reduced-motion:reduce){.rocket-body,.rocket-flame{animation:none}}
+
+
+/* Portfolio upgrade: clearer project, certificate and India-space presentation. */
+.space-inspiration{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:center;margin:28px 0 8px;padding:20px;border:1px solid #7eb8f533;border-radius:18px;background:linear-gradient(125deg,#101e32dd,#0b1728dd);box-shadow:0 14px 38px #02061122}
+.space-inspiration-copy{display:flex;flex-direction:column;gap:5px}
+.space-inspiration-copy .eyebrow{margin:0;color:var(--saffron)}
+.space-inspiration-copy strong{font:600 1.08rem var(--display);color:var(--text)}
+.space-inspiration-copy p{margin:0;color:var(--muted);font-size:.82rem}
+.mission-tags{display:flex;flex-wrap:wrap;gap:8px}
+.mission-tags span{padding:7px 11px;border:1px solid #7eb8f533;border-radius:999px;background:linear-gradient(110deg,#17263b,#13283a);color:#e8eef8;font-size:.76rem;font-weight:600}
+.project-card,.certificate-card{display:flex;flex-direction:column;align-items:flex-start}
+.project-card .project-links{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.project-card .project-links .link,.certificate-card>.link{margin-top:8px;padding:9px 13px;border:1px solid #7eb8f544;border-radius:999px;background:#12243a;color:#dff7f2;font-size:.8rem;transition:background .2s,border-color .2s,transform .2s}
+.project-card .project-links .link:hover,.certificate-card>.link:hover{background:#1b344d;border-color:var(--saffron);transform:translateY(-2px)}
+.project-card .project-note{color:#bdcbe0;font-size:.88rem}
+.certificate-card h3{overflow-wrap:anywhere}
+.certificate-card .certificate-title-note{font-size:.72em;color:var(--muted);font-weight:400}
+.timeline article{padding-bottom:42px}
+.timeline article:last-child{padding-bottom:0}
+.timeline article h3{line-height:1.35}
+.timeline article small{display:inline-block;line-height:1.5;color:var(--saffron);font-weight:700;letter-spacing:1px}
+.resume-panel{gap:24px}
+.resume-panel .btn{flex:0 0 auto}
+.contactbox .social a{overflow-wrap:anywhere}
+:target{scroll-margin-top:104px}
+a,button{-webkit-tap-highlight-color:transparent}
+@media(max-width:800px){.space-inspiration{grid-template-columns:1fr}}
+@media(max-width:650px){
+.space-inspiration{padding:17px;margin-top:22px}
+.mission-tags span{font-size:.72rem}
+.project-card .project-links{gap:8px}
+.project-card .project-links .link,.certificate-card>.link{min-height:42px;display:inline-flex;align-items:center}
+.resume-panel{align-items:flex-start;flex-direction:column}
+.resume-panel .btn{width:100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+.project-card .project-links .link,.certificate-card>.link{transition:none}
+.project-card .project-links .link:hover,.certificate-card>.link:hover{transform:none}
+}
+
+.dynamic-project-image{display:block;width:100%;max-height:210px;object-fit:cover;border:1px solid #7eb8f533;border-radius:12px;margin:10px 0 16px;background:#091321}
