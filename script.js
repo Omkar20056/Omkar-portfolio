@@ -80,6 +80,19 @@ document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.o
       }
       if (item.description) card.append(make('p', 'sub', item.description));
 
+      // Show uploaded project artwork only when the asset is a supported image.
+      if (item.item_type === 'project' && item.asset_url) {
+        const previewUrl = safeExternalUrl(item.asset_url);
+        if (previewUrl && /\.(avif|gif|jpe?g|png|webp|svg)$/i.test(new URL(previewUrl).pathname)) {
+          const preview = make('img', 'dynamic-project-image');
+          preview.src = previewUrl;
+          preview.alt = (item.title || 'Project') + ' preview';
+          preview.loading = 'lazy';
+          preview.decoding = 'async';
+          card.append(preview);
+        }
+      }
+
       if (item.item_type === 'project') {
         if (Array.isArray(item.technologies) && item.technologies.length) {
           const tags = make('div', 'tags');
