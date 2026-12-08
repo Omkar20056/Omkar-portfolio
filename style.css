@@ -126,8 +126,6 @@ nav a:hover:after,nav a.active:after{right:0}
 nav a.active{color:var(--text)}
 nav .navbtn{padding:8px 14px;border:1px solid #83e8e455;border-radius:999px}
 nav .navbtn:after{display:none}
-.space-toggle{font:600 .72rem var(--font);color:var(--muted);background:#111d31;border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer;white-space:nowrap;transition:.2s}
-.space-toggle:hover{color:var(--gold);border-color:#f4d58a88}
 .hero{background:radial-gradient(ellipse at 75% 48%,#20385b33,transparent 45%)}
 .hero h1 em,h2 em{background:linear-gradient(105deg,#f4d58a 5%,#a8c9ff 48%,#83e8e4 95%);background-clip:text;color:transparent}
 .hero h1 span{-webkit-text-stroke:1px #a8c9ff}
@@ -156,9 +154,6 @@ nav .navbtn:after{display:none}
 .back-to-top{position:fixed;right:24px;bottom:24px;z-index:80;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--cyan));color:#08111d;font-size:1.35rem;font-weight:700;box-shadow:0 8px 28px #0007;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
 .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
-.motion-paused *, .motion-paused *:before, .motion-paused *:after{animation-play-state:paused!important;scroll-behavior:auto!important}
-@media(max-width:1100px){header{padding:0 5vw}nav{gap:13px}nav a{font-size:.77rem}.space-toggle{font-size:.66rem;padding:7px 9px}}
-@media(max-width:900px){.space-toggle{margin-top:6px}nav{align-items:stretch}}
 @media(max-width:650px){
   header{height:68px;padding:0 6vw}
   #menu{display:block;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#111d31}
@@ -166,7 +161,6 @@ nav .navbtn:after{display:none}
   nav.open{display:flex}
   nav a{padding:11px 8px;font-size:.9rem}
   nav .navbtn{align-self:flex-start;margin-top:6px}
-  .space-toggle{align-self:flex-start;margin-top:10px;font-size:.78rem;padding:10px 14px}
   .hero{padding-top:72px;padding-bottom:90px}
   .hero h1{letter-spacing:-1.8px}
   .actions{flex-wrap:wrap}
